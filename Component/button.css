@@ -1,0 +1,27 @@
+.fairy-buttons{
+  display: flex;
+  gap: 12px;
+}
+
+.fairy-buttons button {
+  width: 100px;
+  height: 40px;
+  border: 1px solid #2E593E;
+  background-color: #ffffff;
+  border-radius: 10px;
+  color:black;
+  font-family: "Inter" , sans-serif;
+  font-size: 13px;
+  font: weight 500px;;
+}
+
+.fairy-buttons .active{
+  background-color: #2E593E;
+  border-color: #2E593E;
+  color: #ffffff;
+
+}
+
+.fairy-buttons button:hover {
+    border-color:#D99D59;
+}
