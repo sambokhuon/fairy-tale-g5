@@ -1,41 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Hero Section</title>
-    <link rel="stylesheet" href="hero.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Custom Tailwind Font Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        baloo: ['Baloo 2', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-    <section class="container">
-        <div class="kon-container">
-            <div class="left">
-                <p class="text">THE LITTLE TALES LIBRARY
+
+<body class="m-0 box-border font-fredoka">
+
+    <!-- Hero Section -->
+    <section class="min-h-[550px] flex items-center px-5 md:px-12 lg:px-[120px]">
+
+        <div class="flex flex-col md:flex-row items-center justify-between w-full gap-10 p-6 md:p-[30px] bg-[#e6edec] rounded-[10px]">
+
+            <!-- Left Content -->
+            <div class="flex-1 translate-x-[10px]">
+
+                <p class="ml-[5px] leading-[1.4] text-[#2E593E] text-base font-fredoka">
+                    THE LITTLE TALES LIBRARY
                 </p>
 
-                <h1 class="title">
+                <h1 class="font-baloo text-[#004922] text-[50px] md:text-[60px] lg:text-[75px] xl:text-[90px] font-baloon 2 leading-[1.2] mb-[15px]">
                     Big adventures<br>
                     for little readers.
                 </h1>
 
-                <p class="sub-text">Find magical stories for curious minds. Read together, or<br>
-                     listen along at bedtime.
+                <p class="ml-[5px] leading-[1.4] text-gray-600 text-base md:text-lg font-fredoka">
+                    Find magical stories for curious minds. Read together, or
+                    listen along at bedtime.
                 </p>
 
-                <div class="btn">
-                    <a href="" class="btn-explore">
+                <!-- Button -->
+                <div class="mt-5 flex gap-3">
+
+                    <a href="#"
+                       class="inline-block px-10 py-[15px] rounded-md bg-[#2E593E] text-white font-fredoka
+                       transition-all duration-300 ease-in-out
+                       hover:bg-[#2b512a] hover:-translate-y-1 hover:shadow-lg
+                       active:scale-95">
                         Explore products
                     </a>
+
                 </div>
+
             </div>
 
-            <div class="hero-image">
-                <img src="/images/hero.png" alt="Packaging products">
-            </div> 
+            <!-- Hero Image -->
+            <div class="flex-1 w-full max-w-[600px] h-[300px] md:h-[400px] lg:h-[450px]
+                        rounded-[9px] overflow-hidden bg-[#F3EDE2]
+                        transition-all duration-300
+                        hover:bg-[#2b512a] hover:-translate-y-1 hover:shadow-lg">
+
+                <img
+                    src="/images/hero.png"
+                    alt="Little Tales Hero Image"
+                    class="w-full h-full object-contain block cursor-pointer
+                           transition-transform duration-500 ease-in-out
+                           hover:scale-110"
+                >
+
+            </div>
+
         </div>
 
-           </section>
+    </section>
+
 </body>
 </html>
