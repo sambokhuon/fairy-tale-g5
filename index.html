@@ -32,32 +32,30 @@
         }
     </script>
 
-    
-<style>
-    /* Shared page width */
-    .page-container {
-        max-width: 1536px;
-        margin-left: auto;
-        margin-right: auto;
-        padding-left: 24px;
-        padding-right: 24px;
-    }
-
-    @media (min-width: 768px) {
+    <!-- Shared page width: change it here and every section follows -->
+    <style>
         .page-container {
-            padding-left: 48px;
-            padding-right: 48px;
+            max-width: 1536px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;   /* px-6 */
+            padding-right: 1.5rem;
         }
-    }
 
-    @media (min-width: 1024px) {
-        .page-container {
-            padding-left: 80px;
-            padding-right: 80px;
+        @media (min-width: 768px) {  /* md */
+            .page-container {
+                padding-left: 3rem;   /* px-12 */
+                padding-right: 3rem;
+            }
         }
-    }
-</style>
 
+        @media (min-width: 1024px) { /* lg */
+            .page-container {
+                padding-left: 5rem;   /* px-20 */
+                padding-right: 5rem;
+            }
+        }
+    </style>
 </head>
 
 <body class="bg-white text-[#263D33] font-nunito
@@ -96,7 +94,7 @@
                     Home
                 </a>
 
-                <a href="explore.html"
+                <a href="stories.html"
                     class="relative py-2 text-lg font-semibold
                            text-[#52665B] dark:text-gray-300
                            hover:text-[#24563F] dark:hover:text-[#A6D5B4]
@@ -166,17 +164,19 @@
                 <!-- HERO TEXT -->
                 <div class="w-full md:w-[45%] flex flex-col justify-center">
 
-                    <p class="text-sm md:text-base font-bold tracking-widest text-[#52665B] mb-5">
+                    <p class="text-sm md:text-base font-bold tracking-widest
+                              text-[#52665B] dark:text-[#A6D5B4] mb-5">
                         THE LITTLE TALES LIBRARY
                     </p>
 
                     <h1 class="font-baloo text-5xl md:text-6xl lg:text-[68px]
-                               leading-[1.15] font-bold text-[#004922] max-w-[620px]">
+                               leading-[1.15] font-bold max-w-[620px]
+                               text-[#004922] dark:text-white">
                         Big adventures for little readers.
                     </h1>
 
                     <p class="font-nunito text-lg md:text-xl leading-relaxed
-                              text-[#52665B] mt-6 max-w-[620px]">
+                              text-[#52665B] dark:text-gray-300 mt-6 max-w-[620px]">
                         Find magical stories for curious minds.
                         Read together, or listen along at bedtime.
                     </p>
@@ -186,7 +186,8 @@
                            class="inline-block bg-[#2E593E] text-white text-base md:text-lg
                                   font-bold px-9 py-4 rounded-xl
                                   transition-all duration-300
-                                  hover:bg-[#004922] hover:-translate-y-1 hover:shadow-lg">
+                                  hover:bg-[#004922] dark:hover:bg-[#3B7352]
+                                  hover:-translate-y-1 hover:shadow-lg">
                             Explore stories
                         </a>
                     </div>
@@ -513,15 +514,15 @@
 
             <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-bold">
 
-                <a href="#home" class="hover:text-[#24563F] transition-colors duration-300">
+                <a href="#home" class="hover:text-[#A6D5B4] transition-colors duration-300">
                     Home
                 </a>
 
-                <a href="stories.html" class="hover:text-[#24563F] transition-colors duration-300">
+                <a href="stories.html" class="hover:text-[#A6D5B4] transition-colors duration-300">
                     Explore Stories
                 </a>
 
-                <a href="subscribe.html" class="hover:text-[#24563F] transition-colors duration-300">
+                <a href="subscribe.html" class="hover:text-[#A6D5B4] transition-colors duration-300">
                     Subscribe
                 </a>
 
