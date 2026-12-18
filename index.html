@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -13,182 +12,539 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            font-family: 'Nunito', sans-serif;
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        nunito: ['Nunito', 'sans-serif'],
+                        logo: ['Playfair Display', 'serif'],
+                        baloo: ['Baloo 2', 'cursive'],
+                        fredoka: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
         }
+    </script>
 
-        .logo {
-            font-family: 'Playfair Display', serif;
+    <!-- Shared page width: change it here and every section follows -->
+    <style type="text/tailwindcss">
+        @layer components {
+            .page-container {
+                @apply max-w-[1536px] mx-auto px-6 md:px-12 lg:px-20;
+            }
         }
     </style>
-
 </head>
 
-<body class="bg-white text-[#263d33]">
+<body class="bg-white text-[#263D33] font-nunito
+             dark:bg-[#172B22] dark:text-white
+             transition-colors duration-300">
+
 
     <!-- HEADER -->
-    <header class="w-full bg-white">
+    <header id="home"
+        class="w-full bg-white dark:bg-[#172B22]
+               transition-colors duration-300">
 
-        <nav class="max-w-[1536px] mx-auto px-6 md:px-12 lg:px-20 py-5
+        <nav class="page-container py-5
                     flex items-center justify-between">
 
             <!-- LOGO -->
-            <a href="header.html"
-                class="logo flex items-center gap-3 text-2xl md:text-3xl
-                       font-bold text-[#24563f]">
+            <a href="#home"
+                class="font-logo flex items-center gap-3
+                       text-2xl md:text-3xl font-bold
+                       text-[#24563F] dark:text-white
+                       transition-colors duration-300">
 
-                <span class="text-[#24563f] text-4xl">☾</span>
+                <span class="text-4xl">☾</span>
                 <span>★ Fairy Tales</span>
-
             </a>
-
 
             <!-- NAVIGATION -->
             <div class="hidden md:flex items-center gap-10 lg:gap-14">
 
-                <!-- HOME -->
-                <a href="header.html"
-                    data-page="header.html"
-                    class="nav-link relative py-2 text-lg font-semibold
-                           transition-all duration-300
-                           hover:text-[#24563f]
+                <a href="#home"
+                    class="relative py-2 text-lg font-extrabold
+                           text-[#24563F] dark:text-[#A6D5B4]
                            after:absolute after:left-0 after:-bottom-1
-                           after:h-[3px] after:w-0
-                           after:bg-[#24563f] after:rounded-full
-                           after:transition-all after:duration-300
-                           hover:after:w-full">
-
+                           after:h-[3px] after:w-full
+                           after:bg-[#24563F] after:rounded-full">
                     Home
-
                 </a>
 
-
-                <!-- EXPLORE STORIES -->
-                <a href="stories.html"
-                    data-page="stories.html"
-                    class="nav-link relative py-2 text-lg font-semibold
+                <a href="explore.html"
+                    class="relative py-2 text-lg font-semibold
+                           text-[#52665B] dark:text-gray-300
+                           hover:text-[#24563F] dark:hover:text-[#A6D5B4]
                            transition-all duration-300
-                           hover:text-[#24563f]
                            after:absolute after:left-0 after:-bottom-1
                            after:h-[3px] after:w-0
-                           after:bg-[#24563f] after:rounded-full
+                           after:bg-[#24563F] after:rounded-full
                            after:transition-all after:duration-300
                            hover:after:w-full">
-
                     Explore stories
-
                 </a>
 
-
-                <!-- SUBSCRIBE -->
                 <a href="subscribe.html"
-                    data-page="subscribe.html"
-                    class="nav-link relative py-2 text-lg font-semibold
+                    class="relative py-2 text-lg font-semibold
+                           text-[#52665B] dark:text-gray-300
+                           hover:text-[#24563F] dark:hover:text-[#A6D5B4]
                            transition-all duration-300
-                           hover:text-[#24563f]
                            after:absolute after:left-0 after:-bottom-1
                            after:h-[3px] after:w-0
-                           after:bg-[#24563f] after:rounded-full
+                           after:bg-[#24563F] after:rounded-full
                            after:transition-all after:duration-300
                            hover:after:w-full">
-
                     Subscribe
-
                 </a>
 
             </div>
-
 
             <!-- RIGHT SIDE -->
             <div class="flex items-center gap-3">
 
-                <!-- LANGUAGE -->
                 <select
-                    class="border-2 border-[#24563f] rounded-xl
-                           bg-[#ffff] px-4 py-3 font-bold
-                           text-[#24563f] outline-none cursor-pointer
-                           hover:bg-[#e9eddf] transition">
+                    class="border-2 border-[#24563F] rounded-xl
+                           bg-white dark:bg-[#203A2D]
+                           px-3 md:px-4 py-3
+                           text-sm md:text-base font-bold
+                           text-[#24563F] dark:text-white
+                           outline-none cursor-pointer">
 
                     <option>English</option>
                     <option>Khmer</option>
-
                 </select>
 
-
-                <!-- DARK MODE -->
                 <button id="themeBtn"
-                    class="border-2 border-[#24563f] rounded-xl
-                           bg-[#ffff] px-4 py-3 text-xl
-                           hover:bg-[#24563f] transition">
-
+                    type="button"
+                    aria-label="Toggle dark mode"
+                    class="border-2 border-[#24563F] rounded-xl
+                           bg-white dark:bg-[#203A2D]
+                           px-4 py-3 text-xl
+                           text-[#24563F] dark:text-white
+                           hover:bg-[#E9EDDF] dark:hover:bg-[#345442]
+                           transition duration-300">
                     ☾
-
                 </button>
 
             </div>
-
         </nav>
-
     </header>
-    
 
 
-   
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="py-12 lg:py-16">
+            <div class="page-container
+                        flex flex-col md:flex-row items-center gap-10 lg:gap-14">
+
+                <!-- HERO TEXT -->
+                <div class="w-full md:w-[45%] flex flex-col justify-center">
+
+                    <p class="text-sm md:text-base font-bold tracking-widest text-[#52665B] mb-5">
+                        THE LITTLE TALES LIBRARY
+                    </p>
+
+                    <h1 class="font-baloo text-5xl md:text-6xl lg:text-[68px]
+                               leading-[1.15] font-bold text-[#004922] max-w-[620px]">
+                        Big adventures for little readers.
+                    </h1>
+
+                    <p class="font-nunito text-lg md:text-xl leading-relaxed
+                              text-[#52665B] mt-6 max-w-[620px]">
+                        Find magical stories for curious minds.
+                        Read together, or listen along at bedtime.
+                    </p>
+
+                    <div class="mt-8">
+                        <a href="#featured"
+                           class="inline-block bg-[#2E593E] text-white text-base md:text-lg
+                                  font-bold px-9 py-4 rounded-xl
+                                  transition-all duration-300
+                                  hover:bg-[#004922] hover:-translate-y-1 hover:shadow-lg">
+                            Explore stories
+                        </a>
+                    </div>
+                </div>
+
+                <!-- HERO IMAGE -->
+                <div class="w-full md:w-[55%]">
+                    <div class="w-full h-[300px] sm:h-[380px] md:h-[420px] lg:h-[480px]
+                                overflow-hidden rounded-2xl shadow-md">
+                        <img src="images/hero.png"
+                             alt="A fox and rabbit reading a storybook"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FEATURED STORIES -->
+        <section id="featured"
+            class="bg-white dark:bg-[#172B22]
+                   page-container py-12
+                   transition-colors duration-300">
+
+            <div class="mb-6">
+
+                <p class="text-[11px] font-extrabold tracking-wider
+                          text-[#2E593E] dark:text-[#A6D5B4]">
+                    EDITOR'S PICKS
+                </p>
+
+                <h2 class="font-logo text-3xl md:text-4xl font-bold">
+                    Featured stories
+                </h2>
+
+                <p class="text-sm text-[#C69B62] mt-1">
+                    Three lovely places to begin.
+                </p>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <!-- STORY 1 -->
+                <div class="bg-white dark:bg-[#203A2D]
+                            rounded-xl overflow-hidden
+                            border border-gray-100 dark:border-[#345442]
+                            shadow-sm hover:-translate-y-2 hover:shadow-lg
+                            transition-all duration-300">
+
+                    <div class="h-[190px] overflow-hidden">
+                        <img src="images/fox-moon.png"
+                            alt="The Fox and the Moon"
+                            class="w-full h-full object-cover
+                                   transition-transform duration-500 hover:scale-110">
+                    </div>
+
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-[#C69B62]">BEDTIME</p>
+                        <h3 class="font-logo text-xl font-bold mt-1">The Fox and the Moon</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">
+                            A curious fox follows a silver glow into the quiet woods.
+                        </p>
+                        <div class="flex items-center gap-3 mt-3">
+                            <span class="bg-[#2E593E] text-white text-[10px] font-bold px-3 py-1 rounded-full">Ages 5-7</span>
+                            <span class="text-xs font-bold">4 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- STORY 2 -->
+                <div class="bg-white dark:bg-[#203A2D]
+                            rounded-xl overflow-hidden
+                            border border-gray-100 dark:border-[#345442]
+                            shadow-sm hover:-translate-y-2 hover:shadow-lg
+                            transition-all duration-300">
+
+                    <div class="h-[190px] overflow-hidden">
+                        <img src="images/lantern-rain.png"
+                            alt="The Lantern in the Rain"
+                            class="w-full h-full object-cover
+                                   transition-transform duration-500 hover:scale-110">
+                    </div>
+
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-[#C69B62]">KINDNESS</p>
+                        <h3 class="font-logo text-xl font-bold mt-1">The Lantern in the Rain</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">
+                            A little lantern helps a lost duckling find its way home.
+                        </p>
+                        <div class="flex items-center gap-3 mt-3">
+                            <span class="bg-[#2E593E] text-white text-[10px] font-bold px-3 py-1 rounded-full">Ages 4-6</span>
+                            <span class="text-xs font-bold">3 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- STORY 3 -->
+                <div class="bg-white dark:bg-[#203A2D]
+                            rounded-xl overflow-hidden
+                            border border-gray-100 dark:border-[#345442]
+                            shadow-sm hover:-translate-y-2 hover:shadow-lg
+                            transition-all duration-300">
+
+                    <div class="h-[190px] overflow-hidden">
+                        <img src="images/cloud-garden.png"
+                            alt="Mina and the Cloud Garden"
+                            class="w-full h-full object-cover
+                                   transition-transform duration-500 hover:scale-110">
+                    </div>
+
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-[#C69B62]">MAGIC</p>
+                        <h3 class="font-logo text-xl font-bold mt-1">Mina and the Cloud Garden</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">
+                            Mina plants a tiny seed and finds a garden above the clouds.
+                        </p>
+                        <div class="flex items-center gap-3 mt-3">
+                            <span class="bg-[#2E593E] text-white text-[10px] font-bold px-3 py-1 rounded-full">Ages 6-8</span>
+                            <span class="text-xs font-bold">5 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- BROWSE BY CATEGORY -->
+        <section class="bg-white dark:bg-[#172B22]
+                        transition-colors duration-300">
+
+            <div class="page-container py-10">
+
+                <div class="mb-6">
+                    <p class="text-[11px] font-extrabold tracking-wider
+                              text-[#24563F] dark:text-[#A6D5B4]">
+                        FIND YOUR NEXT TALE
+                    </p>
+
+                    <h2 class="font-logo text-3xl md:text-4xl font-bold">
+                        Browse by category
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+                    <!-- BEDTIME -->
+                    <a href="stories.html?category=bedtime"
+                        class="bg-[#E9F0E7] dark:bg-[#203A2D]
+                               border border-[#D5E2D5] dark:border-[#345442]
+                               p-5 rounded-xl
+                               hover:bg-[#DCE9D9] dark:hover:bg-[#294B37]
+                               hover:-translate-y-1 hover:shadow-lg
+                               transition-all duration-300">
+
+                        <span class="text-xl text-[#24563F] dark:text-[#A6D5B4]">☾</span>
+                        <h3 class="font-logo font-bold text-lg mt-2 text-[#24563F] dark:text-white">Bedtime</h3>
+                        <p class="text-sm text-[#52665B] dark:text-gray-300 mt-1">Soft stories to end the day.</p>
+                    </a>
+
+                    <!-- MAGIC -->
+                    <a href="stories.html?category=magic"
+                        class="bg-[#E9F0E7] dark:bg-[#203A2D]
+                               border border-[#D5E2D5] dark:border-[#345442]
+                               p-5 rounded-xl
+                               hover:bg-[#DCE9D9] dark:hover:bg-[#294B37]
+                               hover:-translate-y-1 hover:shadow-lg
+                               transition-all duration-300">
+
+                        <span class="text-xl text-[#24563F] dark:text-[#A6D5B4]">✧</span>
+                        <h3 class="font-logo font-bold text-lg mt-2 text-[#24563F] dark:text-white">Magic</h3>
+                        <p class="text-sm text-[#52665B] dark:text-gray-300 mt-1">A sprinkle of the impossible.</p>
+                    </a>
+
+                    <!-- ADVENTURE -->
+                    <a href="stories.html?category=adventure"
+                        class="bg-[#E9F0E7] dark:bg-[#203A2D]
+                               border border-[#D5E2D5] dark:border-[#345442]
+                               p-5 rounded-xl
+                               hover:bg-[#DCE9D9] dark:hover:bg-[#294B37]
+                               hover:-translate-y-1 hover:shadow-lg
+                               transition-all duration-300">
+
+                        <span class="text-xl text-[#24563F] dark:text-[#A6D5B4]">♧</span>
+                        <h3 class="font-logo font-bold text-lg mt-2 text-[#24563F] dark:text-white">Adventure</h3>
+                        <p class="text-sm text-[#52665B] dark:text-gray-300 mt-1">Big quests for little readers.</p>
+                    </a>
+
+                    <!-- KINDNESS -->
+                    <a href="stories.html?category=kindness"
+                        class="bg-[#E9F0E7] dark:bg-[#203A2D]
+                               border border-[#D5E2D5] dark:border-[#345442]
+                               p-5 rounded-xl
+                               hover:bg-[#DCE9D9] dark:hover:bg-[#294B37]
+                               hover:-translate-y-1 hover:shadow-lg
+                               transition-all duration-300">
+
+                        <span class="text-xl text-[#24563F] dark:text-[#A6D5B4]">♡</span>
+                        <h3 class="font-logo font-bold text-lg mt-2 text-[#24563F] dark:text-white">Kindness</h3>
+                        <p class="text-sm text-[#52665B] dark:text-gray-300 mt-1">Gentle tales about caring.</p>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- POPULAR STORIES -->
+        <section class="bg-white dark:bg-[#172B22]
+                        page-container py-12
+                        transition-colors duration-300">
+
+            <div class="mb-6">
+                <p class="text-[11px] font-extrabold tracking-wider
+                          text-[#2E593E] dark:text-[#A6D5B4]">
+                    READER FAVORITES
+                </p>
+
+                <h2 class="font-logo text-3xl md:text-4xl font-bold">
+                    Popular stories
+                </h2>
+
+                <p class="text-sm text-[#C69B62] mt-1">
+                    The ones little readers came back to again and again.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <!-- STORY 4 -->
+                <div class="bg-white dark:bg-[#203A2D] rounded-xl overflow-hidden
+                            border border-gray-100 dark:border-[#345442]
+                            shadow-sm hover:-translate-y-2 hover:shadow-lg transition-all duration-300">
+
+                    <div class="h-[190px] overflow-hidden">
+                        <img src="images/rabbit-river.png" alt="The Rabbit and the River"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-[#C69B62]">ADVENTURE</p>
+                        <h3 class="font-logo text-xl font-bold mt-1">The Rabbit and the River</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">
+                            A brave little rabbit looks for a way across a rushing river.
+                        </p>
+                        <div class="flex items-center gap-3 mt-3">
+                            <span class="bg-[#2E593E] text-white text-[10px] font-bold px-3 py-1 rounded-full">Ages 5-7</span>
+                            <span class="text-xs font-bold">4 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STORY 5 -->
+                <div class="bg-white dark:bg-[#203A2D] rounded-xl overflow-hidden
+                            border border-gray-100 dark:border-[#345442]
+                            shadow-sm hover:-translate-y-2 hover:shadow-lg transition-all duration-300">
+
+                    <div class="h-[190px] overflow-hidden">
+                        <img src="images/bear-sleep.png" alt="The Bear Who Couldn't Sleep"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-[#C69B62]">BEDTIME</p>
+                        <h3 class="font-logo text-xl font-bold mt-1">The Bear Who Couldn't Sleep</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">
+                            Teddy the bear learns to listen to the soft sounds of the forest.
+                        </p>
+                        <div class="flex items-center gap-3 mt-3">
+                            <span class="bg-[#2E593E] text-white text-[10px] font-bold px-3 py-1 rounded-full">Ages 4-6</span>
+                            <span class="text-xs font-bold">3 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STORY 6 -->
+                <div class="bg-white dark:bg-[#203A2D] rounded-xl overflow-hidden
+                            border border-gray-100 dark:border-[#345442]
+                            shadow-sm hover:-translate-y-2 hover:shadow-lg transition-all duration-300">
+
+                    <div class="h-[190px] overflow-hidden">
+                        <img src="images/dragon-pocket.png" alt="The Dragon's Pocket"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-[#C69B62]">MAGIC</p>
+                        <h3 class="font-logo text-xl font-bold mt-1">The Dragon's Pocket</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">
+                            A shy dragon discovers that sharing can be its own kind of magic.
+                        </p>
+                        <div class="flex items-center gap-3 mt-3">
+                            <span class="bg-[#2E593E] text-white text-[10px] font-bold px-3 py-1 rounded-full">Ages 6-8</span>
+                            <span class="text-xs font-bold">5 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-[#24563F] text-white">
+
+        <div class="page-container py-7
+                    flex flex-col md:flex-row
+                    items-center justify-between gap-5">
+
+            <a href="#home" class="flex items-center gap-3 font-logo text-xl font-bold">
+                <span class="text-xl">♧</span>
+                Little Tales
+            </a>
+
+            <p class="text-xs text-[#D8E6D9] text-center">
+                A little wonder before lights out.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-bold">
+
+                <a href="#home" class="hover:text-[#24563F] transition-colors duration-300">
+                    Home
+                </a>
+
+                <a href="stories.html" class="hover:text-[#24563F] transition-colors duration-300">
+                    Explore Stories
+                </a>
+
+                <a href="subscribe.html" class="hover:text-[#24563F] transition-colors duration-300">
+                    Subscribe
+                </a>
+
+            </div>
+        </div>
+
+    </footer>
 
 
     <!-- JAVASCRIPT -->
     <script>
 
-        // ACTIVE NAVIGATION
-
-        const currentPage = window.location.pathname
-            .split("/")
-            .pop() || "header.html";
-
-        const navLinks = document.querySelectorAll(".nav-link");
-
-        navLinks.forEach(link => {
-
-            const page = link.getAttribute("data-page");
-
-            if (page === currentPage) {
-
-                // ACTIVE PAGE
-                link.classList.add(
-                    "text-[#24563f]",
-                    "font-extrabold",
-                    "after:w-full",
-                    "after:bg-[#24563f]"
-                );
-
-                link.setAttribute("aria-current", "page");
-
-            } else {
-
-                // INACTIVE PAGE
-                link.classList.add("text-[#52665b]");
-
-            }
-
-        });
-
-
-        // DARK MODE
+        // DARK MODE / LIGHT MODE
 
         const themeBtn = document.getElementById("themeBtn");
+        const html = document.documentElement;
 
-        themeBtn.addEventListener("click", () => {
+        // Restore saved theme
+        const savedTheme = localStorage.getItem("fairyTheme");
 
-            document.body.classList.toggle("bg-[#263d33]");
-            document.body.classList.toggle("text-white");
+        if (savedTheme === "dark") {
+            html.classList.add("dark");
+            themeBtn.textContent = "☀";
+        } else {
+            html.classList.remove("dark");
+            themeBtn.textContent = "☾";
+        }
 
-            themeBtn.textContent =
-                document.body.classList.contains("bg-[#263d33]")
-                    ? "☀"
-                    : "☾";
+        // Switch theme
+        themeBtn.addEventListener("click", function () {
+
+            html.classList.toggle("dark");
+
+            const isDark = html.classList.contains("dark");
+
+            themeBtn.textContent = isDark ? "☀" : "☾";
+
+            localStorage.setItem(
+                "fairyTheme",
+                isDark ? "dark" : "light"
+            );
 
         });
 
